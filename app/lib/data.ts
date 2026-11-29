@@ -21,8 +21,8 @@ import shelfLifeFixture from "./fixtures/shelf_life.json";
 /**
  * Server-side reads of the shared data files.
  *
- * Fahd writes the real JSON in public/data. This module reads it with fs and
- * validates it against the contract in TEAM_PLAN.md section 6. When a file is
+ * Real JSON, when present, lives in public/data. This module reads it with fs
+ * and validates it against lib/schemas.ts. When a file is
  * missing or invalid, it falls back to the dev fixtures in lib/fixtures.
  *
  * The fixtures are static imports, not fs reads. That way the fallback can
@@ -54,7 +54,7 @@ export type Loaded<T> = {
  */
 export function clientWarning(loaded: Loaded<unknown>): string | null {
   if (loaded.source === "data") return null;
-  return "Some shared data is not published yet, so these numbers come from sample data.";
+  return "Some numbers here come from made-up sample data.";
 }
 
 const DATA_DIR = path.join(process.cwd(), "public", "data");

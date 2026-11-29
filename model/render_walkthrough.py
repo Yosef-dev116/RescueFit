@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+OUT = ROOT / "model/out"  # gitignored. Never writes over archived submission files.
 DATA = ROOT / "model/data"
 PAPER = "#f3f5ed"
 GREEN = "#1d5e46"
@@ -80,6 +81,7 @@ def panel(draw, y, spans, note):
 
 
 def main():
+    OUT.mkdir(exist_ok=True)
     r=json.loads((DATA/"scenario_results.json").read_text())
     no_alt=json.loads((DOCS/"sensitivity_results.json").read_text())["scenarios"][0]
     base,fit=r["baseline"],r["rescuefit"]
@@ -131,7 +133,7 @@ def main():
         (work/"frames.txt").write_text("\n".join(concat)+"\n",encoding="utf-8")
         subprocess.run(["ffmpeg","-loglevel","error","-y","-f","concat","-safe","1","-i","frames.txt",
                         "-r","24","-c:v","libx264","-threads","2","-preset","fast","-crf","22","-pix_fmt","yuv420p",
-                        "-movflags","+faststart",str(DOCS/"Innovation_RescueFit_4_ModelWalkthrough.mp4")],
+                        "-movflags","+faststart",str(OUT/"Innovation_RescueFit_4_ModelWalkthrough.mp4")],
                        cwd=work,check=True)
 
 

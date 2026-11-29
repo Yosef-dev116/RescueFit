@@ -1,6 +1,6 @@
 # RescueFit evidence register
 
-We reviewed **IMPAC_Datasets.xlsx**, sheet **Register**, with 150 listed sources and tools. The exported shortlist is **app/public/data/impac_register_audit.json**. A workbook row points to an original source. A reported licence classification is a starting point for checking permitted reuse.
+We reviewed **IMPAC_Datasets.xlsx**, sheet **Register**, with 150 listed sources and tools. The exported shortlist is **model/data/impac_register_audit.json**. A workbook row points to an original source. A reported licence classification is a starting point for checking permitted reuse.
 
 | Workbook row | Input and role | Boundary |
 | --- | --- | --- |

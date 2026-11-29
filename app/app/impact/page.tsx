@@ -7,7 +7,7 @@ import { DailyWasteChart } from "./daily-chart";
  * Impact (features C5 and C6). The figures come from Fahd's scenario model
  * in model/simulate.py. Its output is copied to public/data/
  * scenario_results.json, and loadScenarioResults() checks it against the
- * contract in TEAM_PLAN section 6.
+ * contract in lib/schemas.ts.
  *
  * Fahd's run has no CO2e or dollar factors yet, so it reports 0 for both.
  * The page shows kilograms and meals instead, and keeps the CO2e and
@@ -22,8 +22,8 @@ import { DailyWasteChart } from "./daily-chart";
 export const metadata = {
   title: "Impact: food used, waste avoided, meals | RescueFit",
   description:
-    "What RescueFit changes across a 30-day simulation of the PEI food " +
-    "rescue network, against the same network without it.",
+    "A 30-day simulation of a made-up PEI food rescue network that " +
+    "compares two intake policies on the same offers.",
 };
 
 function kg(n: number): string {
@@ -97,15 +97,23 @@ export default function ImpactPage() {
       <div className="form-box mt-4 p-4">
         <FieldLabel>What these figures are</FieldLabel>
         <p className="mt-1 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
-          A {days}-day simulation of a PEI food rescue network with {donors}{" "}
-          donors and {agencies} receiving kitchens, run twice: once as the
-          network works today, and once with RescueFit checking fit and
-          redirecting surplus. The difference is what you see below. These
-          are modelled figures, not a measured result.
+          A {days}-day simulation of a made-up PEI network with {donors}{" "}
+          donors and {agencies} receiving kitchens. It compares two policies
+          on the same offers: storage space only, and a fit check with
+          redirect. The difference is what you see below. These are modelled
+          figures, not a measured result.
         </p>
+        {scenario.source === "data" ? (
+          <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
+            These figures do not test the engine on the fit check page. They
+            come from a Python policy rule that plans donated food into 30% of
+            daily meals, with no diet check. The fit check page can use 100%
+            and checks diet rules.
+          </p>
+        ) : null}
         {moreUnallocated !== null && moreUnallocated > 0 ? (
           <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
-            The trade-off: RescueFit leaves{" "}
+            The trade-off: fit check with redirect leaves{" "}
             <span className="typed">{kg(moreUnallocated)}</span> more food
             unallocated, because kitchens decline what they cannot use in time.
           </p>
@@ -113,7 +121,7 @@ export default function ImpactPage() {
         <p className="typed mt-2 text-[0.75rem] text-ink-soft">
           DATA SOURCE: {scenario.source.toUpperCase()}
           {scenario.source === "fixture"
-            ? ". Sample figures. The measured run is not published yet."
+            ? ". Sample figures, not model output."
             : ". From model/simulate.py, averaged over paired runs."}
         </p>
       </div>

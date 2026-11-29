@@ -1,7 +1,8 @@
 # Product
 
-> The facts below come from `TEAM_PLAN.md` and `tasks/yosef.md`. Facts
-> marked INFERRED are not in those files, and the team should check them.
+> The facts below come from `archive/impac-2026/TEAM_PLAN.md` and
+> `archive/impac-2026/tasks/yosef.md`. Facts marked INFERRED are not in those
+> files, and the team should check them.
 
 ## Platform
 
@@ -20,7 +21,7 @@ work with. They have minutes, not hours, to decide.
 Their job: decide what this kitchen can store and use, and where the rest
 should go, before the food spoils.
 
-Second audience: the IMPAC 2026 judging panel at Holland College. They read a
+Second audience at build time: the IMPAC 2026 judging panel at Holland College. They read a
 report and a prototype guide, and they score Problem Definition, Innovation,
 Solution Design, Impact and Value Creation, Feasibility and Adoption, and
 Growth and Sustainability.
@@ -34,11 +35,12 @@ RescueFit is an AI copilot for the kitchen that receives donated food.
 
 A volunteer photographs a donation. RescueFit names the items, estimates the
 weight, says how long each item lasts, and says whether this kitchen can
-store and use it. Surplus is routed to the nearest PEI agency that has room.
+store and use it. Surplus is routed to the nearest other kitchen that has room.
 Accepted food gets a three-day use-first menu plan.
 
 Success: the receiving kitchen wastes less of the food that was rescued for
-it, and can show the saved kilograms, meals, CO2e, and dollars.
+it, and can show the saved kilograms and meals. CO2e and dollars are not shown,
+because no sourced factors exist.
 
 ## Positioning
 
@@ -62,8 +64,8 @@ The decision is arithmetic, not an AI opinion.
   breaks the rule is worth nothing to them, however much space they have.
 - Surplus moves between agencies by road. Distance in kilometres is a real
   cost, so the nearest agency with room wins.
-- The team's own deadline: the IMPAC submission is due Friday 2026-11-20 at
-  11:59 pm Atlantic time.
+- The team's own deadline: the IMPAC submission was due Friday 2026-11-20 at
+  11:59 pm Atlantic time. That date has passed.
 
 ## Capabilities and Constraints
 
@@ -73,14 +75,15 @@ Built and working:
   shape (C1 and X4).
 - The fit check, as plain TypeScript with unit tests (C2).
 - A three-day use-first menu plan (C4).
-- A spoilage check that returns Fresh, Use today, or Compost (X3).
-- A barcode lookup against Open Food Facts (X5).
+- A spoilage check that returns Fresh, Use today, or Compost (X3). API only,
+  no screen.
+- A barcode lookup against Open Food Facts (X5). API only, no screen.
 
 Owned by other team members, not this surface:
 
 - The redirect map page and the impact dashboard page (Fahd).
-- The Python simulation, the donation forecast, and the measured vision
-  accuracy (Fahd).
+- The Python simulation (Fahd). A forecast checker script exists. No
+  forecast output and no vision accuracy number exist.
 - The report, the business model, and the pitch deck (Rama).
 
 Constraints:
@@ -91,14 +94,14 @@ Constraints:
 - Demo mode. The development machine has no API key, so every AI route can
   answer with canned data. Every response carries `mode: "demo"` or
   `mode: "live"`, and the interface must show which one the user is seeing.
-- The data contract in `TEAM_PLAN.md` section 6 is fixed. Three people build
-  against it in parallel.
+- The data contract in `lib/schemas.ts` is fixed. Three people built against
+  it in parallel.
 - A phone photo is resized in the browser before upload, because Vercel caps
   a request body at about 4.5 MB.
 
-Undecided: whether the live deployment happens, and which model the team
-ships with. The pushed plan names `claude-sonnet-5-5`. This build defaults to
-`claude-opus-5-5` and reads `RESCUEFIT_MODEL` to switch.
+The app is live at <https://rescuefit-pei.vercel.app> in demo mode. The team
+plan names `claude-sonnet-5-5`. This build defaults to `claude-opus-5-5` and
+reads `RESCUEFIT_MODEL` to switch.
 
 ## Brand Commitments
 
@@ -117,17 +120,19 @@ Real, cited in the team plan as link-only datasets:
 - Second Harvest PEI Food Recovery Network: 81 donors, 22 agencies, more than
   147,000 meals.
 - Food Banks Canada HungerCount, PEI 2025: 5,350 visits, 8 food banks.
-- USDA FSIS FoodKeeper for shelf life. Open Food Facts for product lookup.
+- USDA FSIS FoodKeeper for shelf life (planned only. App shelf-life values are
+  samples with no cited source). Open Food Facts for product lookup.
 - SU-EATABLE LIFE for CO2e per kg. StatCan 18-10-0245-01 for CAD per kg.
 
 Not yet real, and must not be presented as real:
 
 - Every number in `app/lib/fixtures/` is development data. The impact factors
   fixture marks its sources as PLACEHOLDER for that reason.
-- The simulation results, the forecast, and the vision accuracy number are
-  Fahd's work and are not measured yet.
-- There is no pilot customer, no testimonial, and no live user. A real quote
-  from a PEI food bank is Rama's task X6 and does not exist yet.
+- Simulation results are in `public/data/scenario_results.json`. They are
+  modelled, not measured. No forecast output and no vision accuracy number
+  exist.
+- There is no pilot customer, no testimonial, and no live user. No quote from
+  a PEI food bank exists.
 
 ## Product Principles
 

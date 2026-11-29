@@ -31,13 +31,13 @@ export default function AgencyMap({
   return (
     <div className="form-box overflow-hidden">
       <p className="typed border-b border-ink bg-ink px-3 py-1.5 text-[0.6875rem] tracking-[0.14em] text-manila uppercase">
-        Box 12 &middot; PEI agency map
+        Box 12 &middot; Sample kitchen map
       </p>
       <MapContainer
         bounds={PEI_BOUNDS}
         scrollWheelZoom={false}
         className="h-[22rem] w-full"
-        aria-label="Map of the PEI agencies RescueFit can route surplus to"
+        aria-label="Map of made-up kitchens RescueFit can route surplus to"
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

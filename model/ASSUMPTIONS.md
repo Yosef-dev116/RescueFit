@@ -8,7 +8,7 @@ The reference scenario covers 30 days, 81 synthetic donors and 22 synthetic reci
 - **Donors.** Each seed gives a donor a synthetic home kitchen and daily offer probability uniformly drawn from 8% to 30%. Offer size is uniformly drawn from 2 to 25 kg, multiplied by the selected weight scale. The same expected mass distribution applies across categories.
 - **Receiving sites.** Capacity, free space and preparation throughput are synthetic. Locations are approximate town centres. Free storage is capped by total capacity. The app's directory research is separate from the model.
 - **Use window.** Remaining-use days are fixed synthetic inputs per category and storage type. Food can be used on arrival day up to the day before expiry. Actual operators review handling information and define their approved window.
-- **Use capacity.** The reference plans use at 30% of nominal meals/day multiplied by 0.544310844 kg per meal equivalent. Actual simulated use varies uniformly by up to 30% on either side of the plan for each site and day. Every policy sees the same variations. All kilograms are modeled as edible. The model treats staffing and recipes as a generic capacity, while the kitchen decision app uses approved meal ingredients.
+- **Use capacity.** The reference plans use at 30% of nominal meals/day multiplied by 0.544310844 kg per meal equivalent. Actual simulated use varies uniformly by up to 30% on either side of the plan for each site and day. Every policy sees the same variations. All kilograms are modeled as edible. The model treats staffing and recipes as a generic capacity, while the lab's kitchen decision engine (screens now hidden) uses approved meal ingredients.
 
 ## Policies and limits
 
@@ -35,4 +35,4 @@ Meal equivalents use Feeding America's reporting convention of 1.2 lb per equiva
 
 ## Reproduce
 
-Run **python3 model/simulate.py** then **python3 model/sensitivity.py**. The reference values come from **app/public/data/scenario_config.json**. Call **python3 model/simulate.py --help** for scenario overrides. Output can be written to a separate file using **--output**. After changing the reference values, run **python3 model/build_demo.py** and **node --test model/test_workspace.cjs** to check the live engine.
+Run **python3 model/simulate.py** then **python3 model/sensitivity.py**. The reference values come from **model/data/scenario_config.json**. Call **python3 model/simulate.py --help** for scenario overrides. Output can be written to a separate file using **--output**. After changing the reference values, run **python3 model/build_demo.py** and **node --test model/test_workspace.cjs** to check the live engine.

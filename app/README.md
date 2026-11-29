@@ -1,10 +1,10 @@
 # RescueFit prototype
 
 An AI copilot for charity kitchens that receive donated food. A volunteer
-photographs a delivery. RescueFit names each item, estimates the weight, reads
-the shelf life, and decides **Accept**, **Accept part**, or **Redirect** for
-every line, with the arithmetic shown. Surplus is routed to the nearest PEI
-agency that has room for it.
+photographs a delivery. RescueFit names each item, estimates the weight, looks
+up shelf life in a table, and decides **Accept**, **Accept part**, or
+**Redirect** for every line, with the arithmetic shown. Surplus is routed to
+the nearest other kitchen that has room for it. Kitchens here are made up.
 
 Entry for IMPAC 2026 at Holland College, Innovation stream.
 
@@ -60,9 +60,9 @@ setting that fails for everybody.
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` | Production build |
-| `npm test` | 19 unit tests for the fit engine |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run validate:data` | Check `public/data/*.json` against the data contract |
+| `npm test` | Unit tests (vitest) |
+| `npm run typecheck` | `next typegen`, then `tsc --noEmit` |
+| `npm run validate:data` | Check `public/data/*.json` against the data contract. Fails today: 3 required files are missing, so the app uses fixtures |
 | `npm run smoke:live` | Prove the live model path works, and print its cost |
 | `npm run smoke:ui` | Prove the waybill opens in place and intake posts |
 | `npm run shots` | Screenshot every route, desktop and mobile |
@@ -77,21 +77,21 @@ app/
     intake/             Photo or donor message in, item list out
     fit/                The fit check, re-decided in the browser
     plan/               Three-day use-first menu
-    impact/ network/    Fahd owns these
-    api/intake/         C1 and X4. Photo or text to the shared item shape
-    api/plan/           C4. The use-first menu
-    api/spoilage/       X3. Fresh, Use today, or Compost
-    api/barcode/        X5. Open Food Facts lookup. Needs no API key
+    impact/ network/    Simulation numbers, and the sample kitchen map
+    api/intake/         Photo or text to the shared item shape
+    api/plan/           The use-first menu
+    api/spoilage/       API only, no screen. Fresh, Use today, or Compost
+    api/barcode/        API only, no screen. Open Food Facts. Needs no API key
   components/           The document parts: boxes, stamps, gauges, the waybill
   lib/
-    schemas.ts          The data contract from TEAM_PLAN.md section 6
+    schemas.ts          The data contract
     fit.ts              The fit engine. Plain TypeScript, under unit test
-    fit.test.ts         19 tests
+    fit.test.ts         Tests for the fit engine
     data.ts             Reads public/data, validates it, falls back to fixtures
     claude.ts           The Anthropic client, demo mode, and cost logging
     guard.ts            Input caps and a best-effort rate limit
-    fixtures/           Development data. Not for the report
-  public/data/          Fahd writes the real JSON here
+    fixtures/           Sample data the live app uses
+  public/data/          JSON data. Only scenario_results.json is here now
 ```
 
 ### The one design rule
@@ -102,7 +102,7 @@ expiry date, diet rules, and the redirect distance are all plain arithmetic in
 `lib/fit.ts`, under unit test. A kitchen manager can check any line by hand.
 
 That is the point. A decision nobody can audit is a decision nobody will
-follow, and a judge can read the rule in one file.
+follow, and anyone can read the rule in one file.
 
 ### How a donation is decided
 
@@ -129,13 +129,15 @@ missing or malformed. Every API reply reports which it used, for example
 If you see `fixture` when your file is in place, the file failed validation.
 Run `npm run validate:data` to see why.
 
-**The fixtures are development data.** Do not quote their numbers in the
-report. The `sources` block in `lib/fixtures/impact_factors.json` says
-`PLACEHOLDER` for that reason.
+**The fixtures are development data.** The live app uses them for kitchens,
+shelf life, and impact factors. Do not present their numbers as measured. The
+`sources` block in `lib/fixtures/impact_factors.json` says `PLACEHOLDER` for
+that reason.
 
-## For the accuracy test (task X2)
+## Batch runs against the intake route
 
-The intake route returns `mode` on every reply. **Reject any response with
+No accuracy test or accuracy number exists in this repo. If you run one, note
+that the intake route returns `mode` on every reply. **Reject any response with
 `mode: "demo"`.** A canned answer would make the measured accuracy
 meaningless.
 
@@ -147,13 +149,14 @@ RESCUEFIT_RATE_LIMIT=0 npm run dev
 
 **Never set `RESCUEFIT_RATE_LIMIT` in the Vercel dashboard.** The risk is not
 the bypass itself. It is that somebody sets it for the batch, nobody unsets
-it, and the limit is then gone for the whole judging window with nothing in
+it, and the limit then stays off with nothing in
 the interface to show it. Run the batch against localhost, or against a
 separate preview deployment with its own key.
 
 ## Credits
 
-- Shelf life: USDA FSIS FoodKeeper.
-- Product lookup: Open Food Facts, under the Open Database Licence. The report
-  must credit it.
-- Map tiles, when the network page ships: OpenStreetMap contributors.
+- Shelf life: sample values with no cited source, in
+  `lib/fixtures/shelf_life.json`.
+- Product lookup (barcode API): Open Food Facts, under the Open Database
+  Licence.
+- Map tiles: OpenStreetMap contributors.

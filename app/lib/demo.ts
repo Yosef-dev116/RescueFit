@@ -13,7 +13,7 @@ import type { LlmItem } from "./schemas";
  *
  * This donation is chosen to exercise every rule the fit engine has, so
  * the landing page demonstrates the product instead of describing it. At
- * the Upper Room, which keeps halal and has 80 kg of fridge and 40 kg of
+ * Demo Kitchen A, which keeps halal and has 80 kg of fridge and 40 kg of
  * freezer free, it produces a diet redirect, two space-limited partial
  * accepts, a cascade onto a second agency when the first one fills, and
  * plain accepts. A donation that simply fits would prove nothing.
@@ -132,7 +132,7 @@ export const DEMO_SPOILAGE = {
 };
 
 /**
- * A three-day plan over the items the Upper Room keeps from the sample
+ * A three-day plan over the items Demo Kitchen A keeps from the sample
  * donation: 48 kg lasagna, 6 kg salad greens, 3.6 kg bagels, 26 kg of the
  * milk, and 40 kg of the chicken. The numbers here must agree with that
  * list, or the demo contradicts itself in front of a judge.
@@ -200,7 +200,7 @@ export const DEMO_PLAN = {
     "Portion the 48 kg of lasagna into 90 servings before you reheat it.",
     "Move 10 kg of frozen chicken to the fridge on day 2 to thaw safely.",
     "Freeze any lasagna tray you cannot serve by the end of day 2.",
-    "The 24 kg of ham sandwiches are not on this plan. They went to the Salvation Army.",
+    "The 24 kg of ham sandwiches are not on this plan. They went to Demo Kitchen B.",
   ],
   waste_warning:
     "The salad greens are the only item at real risk. Serve all 6 kg on " +

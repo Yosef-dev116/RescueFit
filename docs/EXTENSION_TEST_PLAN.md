@@ -8,7 +8,7 @@ The target is eligible edible kg **offered per day**. Collect dated offer IDs, w
 
 ## Photo and label intake
 
-The browser can attach a photo and attempt printed-label extraction when supported. Users may always enter the label text and measured weight. A future benchmark needs a declared model, held-out labelled photos, split by lot, category precision/recall and abstentions. Report weight error only with independently measured weights. Do not infer food safety, storage history, allergens or an approved use window from pixels.
+The offline lab has code to attach a photo, try printed-label reading, and type label text and weight. Those screens are now hidden in the lab. A future benchmark needs a declared model, held-out labelled photos, split by lot, category precision/recall and abstentions. Report weight error only with independently measured weights. Do not infer food safety, storage history, allergens or an approved use window from pixels.
 
 ## Operational acceptance scenarios
 

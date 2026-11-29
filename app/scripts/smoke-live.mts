@@ -121,7 +121,7 @@ console.log(
 // 3. The use-first plan (feature C4).
 const plan = await post("/api/plan", {
   meals_per_day: 150,
-  kitchen: "Upper Room Food Bank",
+  kitchen: "Demo Kitchen A",
   items: [
     {
       name: "lasagna trays",

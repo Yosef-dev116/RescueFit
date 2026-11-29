@@ -1,7 +1,7 @@
 [
   {
-    "id": "upper-room-ch",
-    "name": "Upper Room Food Bank",
+    "id": "demo-kitchen-a",
+    "name": "Demo Kitchen A",
     "town": "Charlottetown",
     "lat": 46.2382,
     "lon": -63.1311,
@@ -11,8 +11,8 @@
     "diet_flags": ["halal-needed"]
   },
   {
-    "id": "salvation-army-ch",
-    "name": "Salvation Army Community Kitchen",
+    "id": "demo-kitchen-b",
+    "name": "Demo Kitchen B",
     "town": "Charlottetown",
     "lat": 46.2345,
     "lon": -63.1265,
@@ -22,8 +22,8 @@
     "diet_flags": []
   },
   {
-    "id": "summerside-fb",
-    "name": "Summerside Food Bank",
+    "id": "demo-kitchen-c",
+    "name": "Demo Kitchen C",
     "town": "Summerside",
     "lat": 46.3959,
     "lon": -63.7877,
@@ -33,8 +33,8 @@
     "diet_flags": []
   },
   {
-    "id": "souris-fb",
-    "name": "Souris and Area Food Bank",
+    "id": "demo-kitchen-d",
+    "name": "Demo Kitchen D",
     "town": "Souris",
     "lat": 46.3545,
     "lon": -62.2543,
@@ -44,8 +44,8 @@
     "diet_flags": []
   },
   {
-    "id": "montague-fb",
-    "name": "Southern Kings and Queens Food Bank",
+    "id": "demo-kitchen-e",
+    "name": "Demo Kitchen E",
     "town": "Montague",
     "lat": 46.1656,
     "lon": -62.6494,
@@ -55,8 +55,8 @@
     "diet_flags": ["vegetarian-needed"]
   },
   {
-    "id": "oleary-fb",
-    "name": "O'Leary Community Food Bank",
+    "id": "demo-kitchen-f",
+    "name": "Demo Kitchen F",
     "town": "O'Leary",
     "lat": 46.7072,
     "lon": -64.2283,

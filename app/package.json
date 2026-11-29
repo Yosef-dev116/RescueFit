@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "validate:data": "tsx scripts/validate-data.ts",
     "smoke:live": "tsx scripts/smoke-live.mts",
     "smoke:ui": "node scripts/smoke-ui.mjs",
