@@ -170,7 +170,7 @@ describe("checkFit diet flags", () => {
     });
     const farButFine = agency({
       id: "any-diet",
-      name: "Summerside Food Bank",
+      name: "Demo Kitchen C",
       town: "Summerside",
       lat: 46.3959,
       lon: -63.7877,

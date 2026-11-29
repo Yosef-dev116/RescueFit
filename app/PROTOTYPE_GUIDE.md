@@ -1,6 +1,6 @@
 # RescueFit prototype guide
 
-IMPAC 2026, Holland College, Innovation stream. Team RescueFit.
+Built as an IMPAC 2026 entry, Holland College, Innovation stream. Team RescueFit.
 
 ---
 
@@ -10,7 +10,7 @@ IMPAC 2026, Holland College, Innovation stream. Team RescueFit.
 |---|---|
 | Live app | <https://rescuefit-pei.vercel.app> |
 | Source code | <https://github.com/Yosef-dev116/RescueFit> |
-| Demo video (2 minutes) | <https://drive.google.com/file/d/15QTu9c3VkDBvlpAtYPbLZvCOZLNpjHa8/view> |
+| Demo video (2 minutes, older version of the app) | <https://drive.google.com/file/d/15QTu9c3VkDBvlpAtYPbLZvCOZLNpjHa8/view> |
 
 The live app is deployed and public. It needs no login and no API key. It
 runs in demo mode, and every page that uses demo data says so.
@@ -31,8 +31,8 @@ RescueFit answers that in one pass:
 1. **Read the delivery.** Photograph it, or paste the donor's message.
 2. **Decide line by line.** Every item is stamped **Accept**, **Accept
    part**, or **Redirect**, with the arithmetic shown.
-3. **Route the surplus.** Anything that does not fit is sent to the nearest
-   PEI agency that has room for it.
+3. **Route the surplus.** Anything that does not fit is routed to the
+   nearest other kitchen that has room for it. Kitchens here are made up.
 4. **Use it first.** A three-day menu that cooks the soonest-expiring food
    first.
 
@@ -63,7 +63,7 @@ This matters for a judge, and for a kitchen manager. A decision a person
 cannot audit is a decision nobody will follow. Every stamp on the screen
 opens to show the sentence behind it.
 
-**Worked example, from the landing page.** Upper Room Food Bank has 80 kg
+**Worked example, from the landing page.** Demo Kitchen A has 80 kg
 free in the fridge. The delivery offers 177.6 kg:
 
 - 123.6 kg is kept.
@@ -85,13 +85,13 @@ The numbers on the page add up by hand, on purpose.
 | Decide accept / part / redirect | **No** | `lib/fit.ts`, pure TypeScript, 35 tests |
 | Choose the agency for surplus | **No** | Distance plus free space |
 | Three-day menu | Yes | The order is fixed by code, the model writes the menu |
-| Spoilage check from a photo | Yes | Returns Fresh, Use today, or Compost |
-| Barcode lookup | **No** | Open Food Facts, a real public API |
+| Spoilage check from a photo | Yes | API only, no screen. Returns Fresh, Use today, or Compost |
+| Barcode lookup | **No** | API only, no screen. Open Food Facts, a real public API |
 
 Two deliberate choices behind that table:
 
-**The shelf life never comes from the model.** It is looked up in the
-shared table built from the USDA FoodKeeper data. A model that guesses
+**The shelf life never comes from the model.** It is looked up in a table
+of sample values that cites no source. A model that guesses
 "about a week" for cooked rice is a food-safety problem, not a feature.
 
 **The menu's order is fixed by code.** The items are sorted by expiry
@@ -114,9 +114,10 @@ is then canned, and a red badge says so on the page:
 Nothing is dressed up as a measured result. Pages that show simulated
 figures carry the same badge. The sample data is labelled sample data.
 
-**What is real even in demo mode:** the fit engine, every decision and
-every number it produces, the landing page waybill, the barcode lookup, and
-all six pages on a phone and a laptop.
+**What is real even in demo mode:** the fit engine and its arithmetic, the
+landing page waybill, and all six pages on a phone and a laptop. The engine
+runs on sample data. The barcode API calls Open Food Facts for real, but it
+has no screen.
 
 With a key set, the badge changes to **LIVE MODEL READING** and the
 photo-reading is genuine.
@@ -132,8 +133,8 @@ Open the live link in section 1. Nothing to install.
 ### On your own machine
 
 ```bash
-git clone <repository url>
-cd app
+git clone https://github.com/Yosef-dev116/RescueFit.git
+cd RescueFit/app
 npm install
 npm run dev
 ```
@@ -164,7 +165,7 @@ in demo mode.
 | `npm test` | 69 tests: 35 on the fit engine, 23 on the verdict rules, 4 on the diet rules, 4 on this guide's own worked example, 3 on data loading |
 | `npm run smoke:ui` | The waybill opens in place and the intake posts |
 | `npm run smoke:live` | All four model routes answer live, and what they cost |
-| `npm run validate:data` | The shared JSON matches the agreed contract |
+| `npm run validate:data` | The shared JSON matches the agreed contract. Fails today: 3 required files are missing |
 | `npm run build` | The production build compiles |
 
 `DEPLOY.md` covers deploying, including the one setting that fails for
@@ -188,7 +189,7 @@ everybody.
    +--------------------+   +------------------------+
    |  /api/intake       |   |  /api/barcode          |
    |  Claude, vision    |   |  Open Food Facts       |
-   |  and text          |   |  no key needed         |
+   |  and text          |   |  API only, no screen   |
    +--------------------+   +------------------------+
                  |
        item list in the agreed shape
@@ -245,8 +246,7 @@ to 1568 px on the long edge before sending it.
 | `claude-opus-5-5` | about 2.1 cents | about $2.06 |
 
 These are calculated, not measured. `npm run smoke:live` prints the real
-figure from the API once a key is set, and that is the number to quote in
-the report.
+figure from the API once a key is set, and that is the number to quote.
 
 The 1568 px setting is a cost decision, not a limit. These models accept
 2,576 px. Halving the long edge to 1092 px roughly halves the bill, and
@@ -266,7 +266,7 @@ The files are in `app/screenshots/`. They were captured from a production build 
 | `fit.png` | The fit check, with the three storage gauges |
 | `plan.png` | The three-day use-first menu |
 | `impact.png` | The simulated impact figures |
-| `network.png` | The PEI agency table and map |
+| `network.png` | Table and map of made-up kitchens |
 
 Each has a `-mobile` version at phone width.
 
@@ -289,10 +289,12 @@ Each has a `-mobile` version at phone width.
 A prototype that hides its gaps is harder to trust than one that names
 them.
 
-- **The photo reading is not accuracy-tested yet.** The measured number
-  comes from the team's accuracy script, not from this app.
-- **The agency data is a sample** until the surveyed roster is published.
-  Every page that uses it says so.
+- **The photo reading is not accuracy-tested.** No accuracy test or accuracy
+  number exists.
+- **The kitchens are made up**, placed in real PEI towns. Their capacities
+  are sample numbers.
+- **No edit step.** Staff cannot correct an item between intake and the fit
+  check.
 - **The rate limit is best effort.** It counts in memory, so each
   serverless instance counts on its own. The real control on a public
   deployment is a hard spend cap on the API key.

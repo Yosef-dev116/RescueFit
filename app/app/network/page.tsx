@@ -15,8 +15,8 @@ import { NetworkMap } from "./map";
 export const metadata = {
   title: "Network: where surplus goes | RescueFit",
   description:
-    "The PEI food rescue agencies RescueFit can route surplus to, with " +
-    "their free space per storage type.",
+    "Made-up kitchens in PEI towns that RescueFit can route surplus to, " +
+    "with their free space per storage type.",
 };
 
 export default function NetworkPage() {
@@ -33,9 +33,9 @@ export default function NetworkPage() {
           </h1>
         </div>
         {/*
-          * The agency roster is sample data until the real one is published,
-          * and a table of named PEI agencies with capacities reads as a
-          * survey result. Say which it is, where the reader looks first.
+          * The agency roster is made-up sample data, and a table of
+          * kitchens with capacities reads as a survey result. Say which
+          * it is, where the reader looks first.
           */}
         <ModeBadge mode="demo" />
       </div>
@@ -48,7 +48,7 @@ export default function NetworkPage() {
       <div className="form-box mt-4 p-4">
         <FieldLabel>What this page shows</FieldLabel>
         <p className="mt-1 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
-          Every agency RescueFit can route surplus to, with the space each
+          Every kitchen this demo can route surplus to, with the space each
           one has free. The distance column uses the same calculation the
           redirect decision uses, so this page and the fit check can never
           disagree about how far away an agency is.
@@ -56,7 +56,7 @@ export default function NetworkPage() {
         <p className="typed mt-2 text-[0.75rem] text-ink-soft">
           DATA SOURCE: {agencies.source.toUpperCase()}
           {agencies.source === "fixture"
-            ? " \u2014 sample agencies. The surveyed roster is not published yet."
+            ? " \u2014 made-up kitchens in real PEI towns."
             : ""}
         </p>
       </div>

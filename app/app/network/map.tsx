@@ -14,7 +14,7 @@ const AgencyMap = dynamic(() => import("./agency-map"), {
   ssr: false,
   loading: () => (
     <EmptyField
-      label="Box 12 &middot; Loading the PEI agency map"
+      label="Box 12 &middot; Loading the sample kitchen map"
       hint="The map is loading in the browser."
       className="min-h-[22rem]"
     />

@@ -19,7 +19,7 @@ What is real in demo mode, and does not need a key:
   the arithmetic behind them.
 - The landing page waybill. That is the real engine running on a sample
   delivery, not a picture of a result.
-- The barcode lookup. It calls Open Food Facts for real.
+- The barcode API. It calls Open Food Facts for real. It has no screen.
 - All six pages, on a phone and on a laptop.
 
 With a key, a judge can upload their **own** photo and have it read.
@@ -58,7 +58,7 @@ to `app`. Save before you deploy.
 npx vercel
 ```
 
-It prints a URL. Open it. Click through all five pages. The landing page
+It prints a URL. Open it. Click through all six pages. The landing page
 must show real numbers in the waybill, and the red demo badge in the corner.
 
 ## 4. Add the key, if you want live readings
@@ -108,8 +108,7 @@ RF_BASE=https://your-url.vercel.app npm run smoke:live
 ```
 
 It calls all four model routes and fails if any of them answers in demo
-mode. It also prints the cost of each call, which is the number task Y7
-owes Rama for the report.
+mode. It also prints the cost of each call.
 
 ## If the build fails
 

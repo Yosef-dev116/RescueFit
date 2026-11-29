@@ -17,6 +17,7 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+OUT = ROOT / "model/out"  # gitignored. Never writes over archived submission files.
 DATA = ROOT / "model/data"
 WIDTH = 508
 INK = "#18342a"
@@ -148,7 +149,7 @@ def charts(ref):
     ax.legend(ncol=4, bbox_to_anchor=(0, 1.04), loc="lower left", frameon=False, fontsize=8.5)
     ax.grid(axis="x", color=LINE, linewidth=.6)
     graph_style(ax)
-    fig.savefig(DOCS / "scenario_mass.png", dpi=210, facecolor="white")
+    fig.savefig(OUT / "scenario_mass.png", dpi=210, facecolor="white")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8.1, 2.8), layout="constrained")
@@ -160,12 +161,12 @@ def charts(ref):
     ax.legend(loc="upper left", frameon=False, ncol=3, fontsize=8.5)
     ax.grid(axis="y", color=LINE, linewidth=.6)
     graph_style(ax)
-    fig.savefig(DOCS / "scenario_daily.png", dpi=210, facecolor="white")
+    fig.savefig(OUT / "scenario_daily.png", dpi=210, facecolor="white")
     plt.close(fig)
 
 
 def figure(name, height):
-    return Image(str(DOCS / name), width=WIDTH, height=height, kind="proportional")
+    return Image(str(OUT / name), width=WIDTH, height=height, kind="proportional")
 
 
 def source_text(i):
@@ -195,7 +196,7 @@ def render(filename, label, pages):
         if i:
             story.append(PageBreak())
         story.extend(page)
-    SimpleDocTemplate(str(DOCS / filename), pagesize=letter, leftMargin=46, rightMargin=46,
+    SimpleDocTemplate(str(OUT / filename), pagesize=letter, leftMargin=46, rightMargin=46,
                       topMargin=62, bottomMargin=57, title=f"RescueFit PEI | {label}",
                       author="Team RescueFit").build(story, onFirstPage=edges, onLaterPages=edges)
 
@@ -211,6 +212,7 @@ def scenario_range(result):
 
 
 def main():
+    OUT.mkdir(exist_ok=True)
     ref = load(DATA / "scenario_results.json")
     checks = load(DOCS / "sensitivity_results.json")
     evidence = load(DATA / "pei_evidence.json")
@@ -313,7 +315,7 @@ def main():
     ]
 
     guide = [
-        section("Prototype guide / 1", "Follow one donation", "Unzip the package and open demo/index.html. The sample is a fictional kitchen and carrot lot.") + [
+        section("Prototype guide / 1", "Follow one donation", "Open demo/index.html. These screens are now hidden in the lab. The sample is a fictional kitchen and carrot lot.") + [
             rows(["Open", "What to do"], [
                 ("Intake", "Review the 12 kg already collected. Try text intake only after finishing the preset if you want to rehearse the same story."),
                 ("Kitchen fit", "Check the 6 kg allocation. Try a change to free fridge space or the soup service's portions. Restore the original setting for the guide example."),
@@ -337,7 +339,7 @@ def main():
             p("Hosting", "h"),
             p("The single HTML can be served as a static web page. The app/public/rescuefit/index.html copy can also be served under the team's Next project. The package includes network and impact route adapters. The team should check the copy in its deployed app before publishing a URL."),
             p("Records and support", "h"),
-            p("Data stay in the current browser's local storage. Photo attachments stay in the current tab. Final submission materials should be reviewed by the participating team. See docs/INTEGRATION.md for the full handoff."),
+            p("Data stay in the current browser's local storage. Photo attachments stay in the current tab. Final submission materials should be reviewed by the participating team."),
         ],
     ]
     model = [

@@ -51,7 +51,7 @@ async function go(path) {
 
 // 1. Home
 await go("/");
-await caption("RescueFit: a donated delivery arrives at a PEI food bank. Can this kitchen store it and use it in time?");
+await caption("RescueFit: a donated delivery arrives at a made-up PEI kitchen. Can this kitchen store it and use it in time?");
 await wait(7000);
 await caption("The answer is checked before the kitchen accepts the food, not after it expires.");
 await scrollTo(500);
@@ -62,7 +62,7 @@ await scrollTo(0, 800);
 await caption("Step 1, intake: take a photo or paste the donor's message. Here we use a sample message.");
 await page.getByRole("button", { name: /use a sample message/i }).click();
 await wait(4500);
-await caption("The AI turns the message into an item list: name, weight, storage type and shelf life.");
+await caption("Item list: name, weight, storage type, and shelf life. Shelf life comes from a table, not the AI.");
 const posted = page.waitForResponse((r) => r.url().includes("/api/intake"), { timeout: 40000 });
 await page.getByRole("button", { name: /log this donation/i }).click();
 await posted;
@@ -93,7 +93,7 @@ await wait(6000);
 
 // 5. Network
 await go("/network");
-await caption("The network: PEI agencies with free space, on a map. Redirects only go where food fits.");
+await caption("The network: made-up kitchens with free space, on a map. Redirects only go where food fits.");
 await wait(6000);
 await scrollTo(560, 2000);
 await wait(5000);
@@ -106,7 +106,7 @@ await scrollTo(300, 1800);
 await caption("722 kg less food expired at kitchens, 349 kg more food used, and 641 extra meals.");
 await wait(7000);
 await scrollTo(560, 1800);
-await caption("Wasted food per day: today's network in red, with RescueFit in green.");
+await caption("Simulated waste per day: storage space only in red, fit check plus redirect in green.");
 await wait(6000);
 
 // 7. Impact lab

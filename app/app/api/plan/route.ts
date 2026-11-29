@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     const parsedItems = IntakeItemSchema.array().safeParse(body.items);
     if (!parsedItems.success) {
       throw new InputError(
-        "The items do not match the agreed shape from TEAM_PLAN section 6.",
+        "The items do not match the item shape this app expects.",
       );
     }
 

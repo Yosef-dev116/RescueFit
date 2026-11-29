@@ -81,7 +81,7 @@ for (const file of FILES) {
 
 console.log("");
 if (failures === 0 && missing === 0) {
-  console.log("All data files match the contract in TEAM_PLAN.md section 6.");
+  console.log("All data files match lib/schemas.ts.");
   process.exit(0);
 }
 console.error(`${failures} file(s) failed, ${missing} required file(s) missing.`);

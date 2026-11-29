@@ -234,13 +234,13 @@ export default function Home() {
               href: "/impact",
               index: "04",
               title: "Impact",
-              body: "Kilograms saved, meals, CO2e, and dollars.",
+              body: "Simulated kilograms and meals, with the trade-off.",
             },
             {
               href: "/network",
               index: "05",
               title: "Network",
-              body: "The PEI agencies, and where surplus goes.",
+              body: "Sample kitchens, and where surplus goes.",
             },
           ].map((card) => (
             <Link

@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * These schemas mirror the data contract in TEAM_PLAN.md section 6.
- * Fahd writes the JSON files. This app reads and validates them.
+ * These schemas are the data contract.
+ * This app reads the JSON files and validates them.
  * Change a schema here only after the team agrees to change the contract.
  */
 

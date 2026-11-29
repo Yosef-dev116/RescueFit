@@ -19,8 +19,8 @@ export function SiteFooter() {
             <p className="field-label mb-1">Prepared by</p>
             <p className="text-[0.875rem] leading-relaxed text-ink-soft">
               A student prototype for IMPAC 2026 at Holland College,
-              Innovation stream. Shelf life from the USDA FoodKeeper. Product
-              lookup from Open Food Facts.
+              Innovation stream. Kitchens are made up. Shelf-life days are
+              unsourced sample values. Barcode API uses Open Food Facts.
             </p>
           </div>
         </div>

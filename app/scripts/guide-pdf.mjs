@@ -1,4 +1,4 @@
-// Prints PROTOTYPE_GUIDE.md to docs/Innovation_RescueFit_2_PrototypeGuide.pdf.
+// Prints PROTOTYPE_GUIDE.md to model/out/PrototypeGuide.pdf (gitignored).
 // Usage: npx -y marked -i PROTOTYPE_GUIDE.md -o /tmp/guide.html && node scripts/guide-pdf.mjs /tmp/guide.html
 import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync, rmSync } from "node:fs";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const body = readFileSync(process.argv[2], "utf8");
-const OUT = path.resolve("../docs/Innovation_RescueFit_2_PrototypeGuide.pdf");
+const OUT = path.resolve("../model/out/PrototypeGuide.pdf");
 
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <title>RescueFit prototype guide</title>
