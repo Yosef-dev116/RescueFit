@@ -15,7 +15,7 @@ Python 3.10 or later and Node 20 or later. No packages are needed.
 
 1. Run the tests: `python3 -m unittest discover -s model -p 'test_*.py'`
 2. Run the scenario: `python3 model/simulate.py`
-3. Copy the result into the app: `cp model/data/scenario_results.json app/public/data/`
+3. Copy the result into the app: `cp model/data/scenario_results.json app/public/data/`. CI fails if the two copies differ.
 4. Rebuild the impact lab page: `python3 model/build_demo.py`
 5. Run the page checks: `node --test model/test_workspace.cjs`
 

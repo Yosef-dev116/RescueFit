@@ -90,6 +90,8 @@ export const ScenarioResultsSchema = z.object({
     }),
   ),
   assumptions: z.array(z.string()).default([]),
+  // Model run settings. The impact page reads use_share to state the rule.
+  settings: z.object({ use_share: z.number().min(0).max(1) }).partial().optional(),
 });
 export type ScenarioResults = z.infer<typeof ScenarioResultsSchema>;
 

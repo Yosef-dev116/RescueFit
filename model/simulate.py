@@ -284,7 +284,7 @@ ASSUMPTIONS = [
     "The PEI profile normalizes the supported 98 reported percentage points of rescued weight into an assumed offer mix.",
     "Within-group split, offer rates, sizes, storage and remaining-use windows are scenario assumptions.",
     "Each seed gives every policy identical offers, home destinations and daily use shocks.",
-    "Capacity only checks storage at the home kitchen. Fit only also checks planned use. Both use earliest deadline first.",
+    "Storage only checks storage at the home kitchen. Kitchen fit also checks planned use. Both use earliest deadline first.",
     "Fit + redirect can try one alternate transfer per offer after a confirmation draw. It tries nearer feasible recipients first.",
     "A modeled transfer uses same-day receipt and straight-line distance. Cold-chain logistics and costs are outside this scenario.",
     "Use is forecast with the configured share of daily kitchen throughput. Actual daily use can deviate within the selected range.",

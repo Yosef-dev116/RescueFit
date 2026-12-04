@@ -116,7 +116,8 @@ an older version are hidden. Tests still run their engine.
 ```bash
 python3 -m unittest discover -s model -p 'test_*.py'
 node --test model/test_workspace.cjs
-cd app && npm run typecheck && npm run lint && npm test && npm run build
+cmp model/data/scenario_results.json app/public/data/scenario_results.json
+cd app && npm run typecheck && npm run lint && npm run validate:data && npm test && npm run build
 ```
 
 `.github/workflows/ci.yml` runs these on pull requests and pushes to `main`.
@@ -129,8 +130,6 @@ cd app && npm run typecheck && npm run lint && npm test && npm run build
 - Diet match uses keywords. It is not a certification or food-safety advice.
 - No accounts. Rate limit counts in memory, separately on each server instance.
 - Distances are straight-line. Road distance is longer.
-- `npm run validate:data` fails: 3 data files are missing, so the app uses
-  samples.
 
 ## Repo map
 

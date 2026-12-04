@@ -356,7 +356,7 @@ export function checkFit(input: FitInput): FitReport {
         redirected_kg: 0,
         unplaced_kg: kg(surplusKg),
         note:
-          `No agency on the list has ${kg(surplusKg)} kg of free ${storage} ` +
+          `No other kitchen on the list has ${kg(surplusKg)} kg of free ${storage} ` +
           `space and the meals to use it in ${item.shelf_life_days} days. ` +
           `Freeze it, serve it today, or call the network.`,
       };
