@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       model: answer.model,
     };
 
-    // Logged so we can quote a cost per photo in the prototype guide.
+    // Logged so we can quote a cost per photo in app/README.md.
     console.info(
       `[intake] model=${answer.model} items=${items.length} ` +
         `in=${answer.usage.input_tokens} out=${answer.usage.output_tokens} ` +

@@ -51,7 +51,7 @@ export default function NetworkPage() {
           Every kitchen this demo can route surplus to, with the space each
           one has free. The distance column uses the same calculation the
           redirect decision uses, so this page and the fit check can never
-          disagree about how far away an agency is.
+          disagree about how far away a kitchen is.
         </p>
         <p className="typed mt-2 text-[0.75rem] text-ink-soft">
           DATA SOURCE: {agencies.source.toUpperCase()}
@@ -67,14 +67,14 @@ export default function NetworkPage() {
 
       <Box className="mt-4 overflow-hidden">
         <p className="typed border-b border-ink bg-ink px-3 py-1.5 text-[0.6875rem] tracking-[0.14em] text-manila uppercase">
-          Box 13 &middot; Agencies, with free space
+          Box 13 &middot; Kitchens, with free space
         </p>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead>
               <tr className="typed border-b border-ink bg-stock-shade text-[0.625rem] tracking-[0.1em] uppercase">
-                <th className="px-3 py-1.5 font-normal">Agency</th>
+                <th className="px-3 py-1.5 font-normal">Kitchen</th>
                 <th className="px-3 py-1.5 font-normal">Town</th>
                 <th className="px-3 py-1.5 text-right font-normal">Fridge</th>
                 <th className="px-3 py-1.5 text-right font-normal">Freezer</th>

@@ -282,7 +282,7 @@ describe("checkFit redirects", () => {
     const report = checkFit({ items: [item({ est_kg: 25 })], agency: home });
 
     expect(report.results[0].unplaced_kg).toBe(25);
-    expect(report.results[0].reason).toContain("No agency");
+    expect(report.results[0].reason).toContain("No other kitchen");
   });
 });
 

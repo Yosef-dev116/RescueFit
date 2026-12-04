@@ -106,7 +106,7 @@ await scrollTo(300, 1800);
 await caption("722 kg less food expired at kitchens, 349 kg more food used, and 641 extra meals.");
 await wait(7000);
 await scrollTo(560, 1800);
-await caption("Simulated waste per day: storage space only in red, fit check plus redirect in green.");
+await caption("Simulated waste per day: storage only in red, fit + redirect in green.");
 await wait(6000);
 
 // 7. Impact lab

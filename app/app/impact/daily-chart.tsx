@@ -42,7 +42,7 @@ export function DailyWasteChart({ daily }: { daily: Day[] }) {
           <Line
             type="monotone"
             dataKey="baseline_waste_kg"
-            name="Storage space only"
+            name="Storage only"
             stroke="var(--color-stamp)"
             strokeWidth={2}
             dot={false}
@@ -50,7 +50,7 @@ export function DailyWasteChart({ daily }: { daily: Day[] }) {
           <Line
             type="monotone"
             dataKey="rescuefit_waste_kg"
-            name="Fit check + redirect"
+            name="Fit + redirect"
             stroke="var(--color-filed)"
             strokeWidth={2}
             dot={false}
