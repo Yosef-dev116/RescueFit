@@ -26,6 +26,8 @@ jobs:
         run: python3 -m unittest discover -s model -p 'test_*.py'
       - name: Impact lab tests
         run: node --test model/test_workspace.cjs
+      - name: App copy of model output matches
+        run: cmp model/data/scenario_results.json app/public/data/scenario_results.json
 
       - name: Install app packages
         run: npm ci
@@ -33,6 +35,8 @@ jobs:
       - run: npm run typecheck
         working-directory: app
       - run: npm run lint
+        working-directory: app
+      - run: npm run validate:data
         working-directory: app
       - run: npm test
         working-directory: app

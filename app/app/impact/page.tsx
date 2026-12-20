@@ -34,6 +34,7 @@ export default function ImpactPage() {
   const scenario = loadScenarioResults();
   const { baseline, rescuefit, days, donors, agencies, daily, assumptions } =
     scenario.value;
+  const useShare = scenario.value.settings?.use_share;
 
   const hasMassBalance =
     baseline.kg_used !== undefined && rescuefit.kg_used !== undefined;
@@ -99,21 +100,21 @@ export default function ImpactPage() {
         <p className="mt-1 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
           A {days}-day simulation of a made-up PEI network with {donors}{" "}
           donors and {agencies} receiving kitchens. It compares two policies
-          on the same offers: storage space only, and a fit check with
-          redirect. The difference is what you see below. These are modelled
-          figures, not a measured result.
+          on the same offers: storage only, and fit + redirect. The
+          difference is what you see below. These are modelled figures, not a
+          measured result.
         </p>
-        {scenario.source === "data" ? (
+        {scenario.source === "data" && useShare !== undefined ? (
           <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
             These figures do not test the engine on the fit check page. They
-            come from a Python policy rule that plans donated food into 30% of
-            daily meals, with no diet check. The fit check page can use 100%
-            and checks diet rules.
+            come from a Python policy rule that plans donated food into{" "}
+            {Math.round(useShare * 100)}% of daily meals, with no diet check.
+            The fit check page can use 100% and checks diet rules.
           </p>
         ) : null}
         {moreUnallocated !== null && moreUnallocated > 0 ? (
           <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink">
-            The trade-off: fit check with redirect leaves{" "}
+            The trade-off: fit + redirect leaves{" "}
             <span className="typed">{kg(moreUnallocated)}</span> more food
             unallocated, because kitchens decline what they cannot use in time.
           </p>

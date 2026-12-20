@@ -3,10 +3,10 @@
  *
  * Run it with: npm run validate:data
  *
- * Fahd runs this before he commits the mock files, and again after he
- * replaces them with the real values. A file that fails here will silently
- * fall back to Yosef's dev fixtures in the running app, so the numbers on
- * the impact page would not match the numbers on the fit page.
+ * Only scenario_results.json lives here now. It is a copy of model output.
+ * The other files are optional. When one is absent, the app uses its fixture.
+ * A file that is present but fails here also falls back to its fixture in the
+ * running app, so the impact page would show sample numbers. CI runs this.
  */
 
 import fs from "node:fs";
@@ -24,9 +24,9 @@ import {
 const DATA_DIR = path.join(process.cwd(), "public", "data");
 
 const FILES: { name: string; schema: z.ZodType; required: boolean }[] = [
-  { name: "agencies.json", schema: AgenciesSchema, required: true },
-  { name: "shelf_life.json", schema: ShelfLifeTableSchema, required: true },
-  { name: "impact_factors.json", schema: ImpactFactorsSchema, required: true },
+  { name: "agencies.json", schema: AgenciesSchema, required: false },
+  { name: "shelf_life.json", schema: ShelfLifeTableSchema, required: false },
+  { name: "impact_factors.json", schema: ImpactFactorsSchema, required: false },
   {
     name: "scenario_results.json",
     schema: ScenarioResultsSchema,
@@ -46,7 +46,7 @@ for (const file of FILES) {
       console.error(`MISSING  ${file.name}`);
       missing += 1;
     } else {
-      console.warn(`skipped  ${file.name} (optional, not written yet)`);
+      console.warn(`skipped  ${file.name} (optional, not present)`);
     }
     continue;
   }

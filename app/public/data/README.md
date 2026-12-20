@@ -22,8 +22,8 @@ cd app
 npm run validate:data
 ```
 
-It prints one line per file. Today it fails, because 3 required files are
-missing. That is expected.
+It prints one line per file. Absent files are skipped. Today only
+`scenario_results.json` gets checked. CI runs this check.
 
 A file that fails the check does not crash the app. The app quietly uses the
 fixture instead, and numbers on the impact page can then differ from numbers

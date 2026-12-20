@@ -192,7 +192,7 @@ export default function Home() {
               tone: "redirect" as const,
               body:
                 "Nothing can be kept: no space, no time, or a diet rule " +
-                "this kitchen keeps. The nearest agency with room for the " +
+                "this kitchen keeps. The nearest other kitchen with room for the " +
                 "whole amount is named.",
             },
           ].map((rule) => (

@@ -19,7 +19,7 @@ import type { Mode } from "./schemas";
  */
 export const MODEL = process.env.RESCUEFIT_MODEL ?? "claude-opus-5-5";
 
-/** Price per million tokens, for the cost line in the prototype guide. */
+/** Price per million tokens, for the photo cost table in app/README.md. */
 const PRICE_PER_MTOK: Record<string, { input: number; output: number }> = {
   "claude-opus-5-5": { input: 4, output: 20 },
   "claude-opus-5": { input: 5, output: 25 },

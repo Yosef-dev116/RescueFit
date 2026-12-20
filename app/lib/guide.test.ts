@@ -5,15 +5,14 @@ import { loadAgencies, loadImpactFactors } from "./data";
 import { sampleConsignment } from "./sample";
 
 /*
- * The worked example printed in PROTOTYPE_GUIDE.md section 3.
+ * The worked example in app/README.md, section "Worked example".
  *
- * That section tells a judge the numbers on the landing page add up by
+ * That section tells a reader the numbers on the landing page add up by
  * hand. If the demo data or the engine changes and nobody reruns the
- * arithmetic, the guide becomes a false claim in a submitted document.
- * This test fails instead.
+ * arithmetic, the README becomes a false claim. This test fails instead.
  */
 
-describe("the worked example in the prototype guide", () => {
+describe("the worked example in app/README.md", () => {
   const agencies = loadAgencies().value;
   const factors = loadImpactFactors().value;
   const home = agencies[0];

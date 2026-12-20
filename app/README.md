@@ -54,6 +54,30 @@ is `claude-opus-5-5`.
 Deploying it is a separate job. `DEPLOY.md` covers it, including the one
 setting that fails for everybody.
 
+### What a photo costs
+
+Claude charges an image in 28x28 pixel patches, so a picture costs
+`ceil(width / 28) x ceil(height / 28)` tokens. The app resizes every upload
+to 1568 px on the long edge before sending it.
+
+| | Tokens |
+|---|---|
+| A 1568 x 1176 photo | 2,352 |
+| Prompt and instruction | about 300 |
+| The item list returned | about 500 |
+
+| Model | Per photo | Per 100 photos |
+|---|---|---|
+| `claude-sonnet-5-5` | about 1.0 cent | about $1.03 |
+| `claude-opus-5-5` | about 2.1 cents | about $2.06 |
+
+These are calculated, not measured. `npm run smoke:live` prints the real
+figure from the API once a key is set, and that is the number to quote.
+
+The 1568 px setting is a cost decision, not a limit. These models accept
+2,576 px. Halving the long edge to 1092 px roughly halves the bill, and
+`lib/resize.ts` records the arithmetic for whoever tunes it next.
+
 ## Commands
 
 | Command | What it does |
@@ -62,7 +86,7 @@ setting that fails for everybody.
 | `npm run build` | Production build |
 | `npm test` | Unit tests (vitest) |
 | `npm run typecheck` | `next typegen`, then `tsc --noEmit` |
-| `npm run validate:data` | Check `public/data/*.json` against the data contract. Fails today: 3 required files are missing, so the app uses fixtures |
+| `npm run validate:data` | Check `public/data/*.json` against the data contract. Absent files are skipped, and the app uses fixtures |
 | `npm run smoke:live` | Prove the live model path works, and print its cost |
 | `npm run smoke:ui` | Prove the waybill opens in place and intake posts |
 | `npm run shots` | Screenshot every route, desktop and mobile |
@@ -115,9 +139,23 @@ Each line meets three limits:
 3. **Diet.** A halal or vegetarian kitchen cannot use some items at all,
    whatever space it has.
 
-Whatever does not fit goes to the nearest agency with room for **all** of it,
-and that agency's space is then claimed, so a second line cannot be sent to the
-same shelf.
+Whatever does not fit goes to the nearest other kitchen with room for **all**
+of it, and that kitchen's space is then claimed, so a second line cannot be sent
+to the same shelf.
+
+### Worked example
+
+From the landing page. Demo Kitchen A has 80 kg free in the fridge. The
+delivery offers 177.6 kg:
+
+- 123.6 kg is kept.
+- 54 kg is routed onward.
+- 3 of 6 lines send something on.
+
+The fridge lines accept 48 + 6 + 26 = 80 kg, which is exactly the free
+space. That is why the milk line reads **Accept part** and not **Accept**.
+The numbers on the page add up by hand, on purpose. `lib/guide.test.ts`
+fails if they stop adding up.
 
 ## Data
 
