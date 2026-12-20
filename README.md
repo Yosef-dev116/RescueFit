@@ -150,8 +150,6 @@ cd app && npm run typecheck && npm run lint && npm test && npm run build
 
 ## Team
 
-<!-- TODO(Yosef): add 3 to 5 lines on what you built yourself. -->
-
 Planned roles, from the competition team plan:
 
 - **Yosef** (lead): web app intake, fit check, use-first plan.
