@@ -38,6 +38,12 @@ three.
 Design rule: **the model reads, the code decides.** A person can check each
 decision by hand.
 
+### Rejected alternative
+
+Letting the model both read the donation and decide where it goes. The model
+only produces the item list. `app/lib/fit.ts` decides accept, accept part, or
+redirect.
+
 ## Simulation result, with its cost
 
 30 days, 81 synthetic donors, 22 made-up sites, 100 paired runs. Mean food
@@ -157,3 +163,7 @@ Planned roles, from the competition team plan:
 - Barcode API: Open Food Facts, under the Open Database Licence.
 - Map tiles: © OpenStreetMap contributors.
 - Research sources: [docs/sources.md](docs/sources.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
